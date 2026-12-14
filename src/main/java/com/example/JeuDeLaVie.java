@@ -18,4 +18,24 @@ public class JeuDeLaVie {
         }
         return grille;
     }
+
+    public static int compterVoisins(int[][] grille, int x, int y) {
+    int voisins = 0;
+    for (int i = -1; i <= 1; i++) {
+        for (int j = -1; j <= 1; j++) {
+            // Ignorer la cellule centrale
+            if (i == 0 && j == 0) continue;
+
+            int voisinX = x + i;
+            int voisinY = y + j;
+
+            // Vérifier que l'on reste bien dans les limites de la grille
+            if (voisinX >= 0 && voisinX < Lignes && voisinY >= 0 && voisinY < Colonnes) {
+                voisins += grille[voisinX][voisinY];
+            }
+        }
+    }
+    return voisins;
+    }
+
 }
