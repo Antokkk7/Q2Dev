@@ -11,7 +11,7 @@ public class JeuDeLaVie {
         Random rand = new Random();
         for (int i = 0; i < Lignes; i++) {
             for (int j = 0; j < Colonnes; j++) {
-                grille[i][j] = (rand.nextDouble() < 0.3) ? 1 : 0;
+                grille[i][j] = (rand.nextDouble() < 0.6) ? 1 : 0;
                 // génération de la première itération
             }
         }
@@ -56,6 +56,18 @@ public class JeuDeLaVie {
         return nouvelleGrille;
     }
 
+        public static boolean grilleEstVide(int[][] grille) {
+        for (int i = 0; i < Lignes; i++) {
+            for (int j = 0; j < Colonnes; j++) {
+                if (grille[i][j] == 1) {
+                    return false;
+                }
+            }
+        }
+        return true; // Toutes les cellules sont KO donc fin de la simulation
+    }
+
+
     public static void afficherGrille(int[][] grille) {
         for (int i = 0; i < Lignes; i++) {
             for (int j = 0; j < Colonnes; j++) {
@@ -69,12 +81,17 @@ public class JeuDeLaVie {
     public static void main(String[] args) throws InterruptedException {
         int[][] grille = jeuDeLaVie();
 
-        for (int gen = 1; gen <= 50; gen++) {
-            System.out.println("Génération : " + gen);
+        for (int iteration = 1; iteration <= 20; iteration++) {
+            System.out.println("Génération : " + iteration);
             afficherGrille(grille);
+
+            if (grilleEstVide(grille)) {
+                System.out.println("Toutes les cellules sont mortes. Arrêt de la simulation.");
+                break;
+            }
+
             grille = generationSuivante(grille);
             Thread.sleep(1500); // Pause de 1500 ms entre chaque étape
         }
     }
-
 }
