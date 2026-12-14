@@ -38,4 +38,24 @@ public class JeuDeLaVie {
     return voisins;
     }
 
+    public static int[][] generationSuivante(int[][] grille) {
+        int[][] nouvelleGrille = new int[Lignes][Colonnes];
+
+        for (int i = 0; i < Lignes; i++) {
+            for (int j = 0; j < Colonnes; j++) {
+                int voisins = compterVoisins(grille, i, j);
+
+                if (grille[i][j] == 1) {
+                    // Survie si 2 ou 3 voisins
+                    nouvelleGrille[i][j] = (voisins == 2 || voisins == 3) ? 1 : 0;
+                } else {
+                    // Naissance si exactement 3 voisins
+                    nouvelleGrille[i][j] = (voisins == 3) ? 1 : 0;
+                }
+            }
+        }
+        return nouvelleGrille;
+    }
+
+
 }
