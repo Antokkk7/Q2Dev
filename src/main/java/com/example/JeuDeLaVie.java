@@ -8,10 +8,10 @@ public class JeuDeLaVie {
     /*fonction jeu de la vie pour initialiser la grille*/
     public static int[][] jeuDeLaVie() {
         int[][] grille = new int[Lignes][Colonnes];
-        Random rand = new Random();
+        Random rand = new Random(); // Proba d'apparition des cellules
         for (int i = 0; i < Lignes; i++) {
             for (int j = 0; j < Colonnes; j++) {
-                grille[i][j] = (rand.nextDouble() < 0.6) ? 1 : 0;
+                grille[i][j] = (rand.nextDouble() < 0.67) ? 1 : 0;
                 // génération de la première itération
             }
         }
@@ -28,7 +28,7 @@ public class JeuDeLaVie {
             int voisinX = x + i;
             int voisinY = y + j;
 
-            // Vérifier que l'on reste bien dans les limites de la grille
+            // Vérif que l'on reste bien dans les limites de la grille
             if (voisinX >= 0 && voisinX < Lignes && voisinY >= 0 && voisinY < Colonnes) {
                 voisins += grille[voisinX][voisinY];
             }
@@ -38,6 +38,7 @@ public class JeuDeLaVie {
     }
 
     public static int[][] generationSuivante(int[][] grille) {
+        // setup de la nouvelle grille
         int[][] nouvelleGrille = new int[Lignes][Colonnes];
 
         for (int i = 0; i < Lignes; i++) {
@@ -75,13 +76,13 @@ public class JeuDeLaVie {
             }
             System.out.println();
         }
-        System.out.println("----------------------------------------");
+        System.out.println("----------");
     }
 
     public static void main(String[] args) throws InterruptedException {
         int[][] grille = jeuDeLaVie();
 
-        for (int iteration = 1; iteration <= 20; iteration++) {
+        for (int iteration = 1; iteration <= 10; iteration++) {
             System.out.println("Génération : " + iteration);
             afficherGrille(grille);
 
@@ -91,7 +92,7 @@ public class JeuDeLaVie {
             }
 
             grille = generationSuivante(grille);
-            Thread.sleep(1500); // Pause de 1500 ms entre chaque étape
+
         }
     }
 }
