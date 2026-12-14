@@ -1,7 +1,6 @@
-package com.example;
-
+package src.com.example;
 /**
- * Hello world!
+ * Q2dev jeu de la vie
  *
  */
 public class App 
