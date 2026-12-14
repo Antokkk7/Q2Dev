@@ -1,13 +1,12 @@
 package com.example;
 import java.util.Random;
-import java.util.random;
 
 public class JeuDeLaVie {
     private static int Lignes = 3;
     private static int Colonnes = 3;
 
     /*fonction jeu de la vie pour initialiser la grille*/
-    private static int[][] jeuDeLaVie() {
+    public static int[][] jeuDeLaVie() {
         int[][] grille = new int[Lignes][Colonnes];
         Random rand = new Random();
         for (int i = 0; i < Lignes; i++) {
@@ -68,7 +67,7 @@ public class JeuDeLaVie {
     }
 
     public static void main(String[] args) throws InterruptedException {
-        int[][] grille = initialiserGrille();
+        int[][] grille = jeuDeLaVie();
 
         for (int gen = 1; gen <= 50; gen++) {
             System.out.println("Génération : " + gen);

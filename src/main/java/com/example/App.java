@@ -1,4 +1,4 @@
-package src.com.example;
+package com.example;
 /**
  * Q2dev jeu de la vie
  *
