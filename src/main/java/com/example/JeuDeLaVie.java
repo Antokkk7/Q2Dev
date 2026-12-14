@@ -13,6 +13,7 @@ public class JeuDeLaVie {
         for (int i = 0; i < Lignes; i++) {
             for (int j = 0; j < Colonnes; j++) {
                 grille[i][j] = (rand.nextDouble() < 0.3) ? 1 : 0;
+                // génération de la première itération
             }
         }
         return grille;
