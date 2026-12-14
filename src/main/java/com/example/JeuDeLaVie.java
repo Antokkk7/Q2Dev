@@ -57,5 +57,25 @@ public class JeuDeLaVie {
         return nouvelleGrille;
     }
 
+    public static void afficherGrille(int[][] grille) {
+        for (int i = 0; i < Lignes; i++) {
+            for (int j = 0; j < Colonnes; j++) {
+                System.out.print(grille[i][j] == 1 ? "o " : ". ");
+            }
+            System.out.println();
+        }
+        System.out.println("----------------------------------------");
+    }
+
+    public static void main(String[] args) throws InterruptedException {
+        int[][] grille = initialiserGrille();
+
+        for (int gen = 1; gen <= 50; gen++) {
+            System.out.println("Génération : " + gen);
+            afficherGrille(grille);
+            grille = generationSuivante(grille);
+            Thread.sleep(1500); // Pause de 1500 ms entre chaque étape
+        }
+    }
 
 }
